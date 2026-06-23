@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: bff-service-test
+
+eureka:
+  client:
+    enabled: false

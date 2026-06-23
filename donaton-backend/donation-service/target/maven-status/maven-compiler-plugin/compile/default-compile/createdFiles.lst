@@ -1,0 +1,13 @@
+com\donaton\donation\model\Donation.class
+com\donaton\donation\dto\DonationDTO.class
+com\donaton\donation\strategy\DonationStrategy.class
+com\donaton\donation\DonationServiceApplication.class
+com\donaton\donation\repository\factory\DonationFactory.class
+com\donaton\donation\strategy\IndividualDonationStrategy.class
+com\donaton\donation\config\AppConfig.class
+com\donaton\donation\controller\DonationController.class
+com\donaton\donation\repository\DonationRepository.class
+com\donaton\donation\model\CorporateDonation.class
+com\donaton\donation\strategy\CorporateDonationStrategy.class
+com\donaton\donation\model\IndividualDonation.class
+com\donaton\donation\adapter\DonationAdapter.class

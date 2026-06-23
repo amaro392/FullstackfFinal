@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DonationAdapter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">donation-service</a> &gt; <a href="index.source.html" class="el_package">com.donaton.donation.adapter</a> &gt; <span class="el_source">DonationAdapter.java</span></div><h1>DonationAdapter.java</h1><pre class="source lang-java linenums">package com.donaton.donation.adapter;
+
+import com.donaton.donation.dto.DonationDTO;
+import com.donaton.donation.model.Donation;
+import com.donaton.donation.model.CorporateDonation;
+import com.donaton.donation.model.IndividualDonation;
+
+/**
+ * Adaptador para convertir diferentes tipos de Donation a un formato estándar (DonationDTO).
+ * Implementa el patrón Adapter que permite normalizar distintos tipos de donaciones
+ * para su exposición a través de la API REST.
+ */
+<span class="nc" id="L13">public class DonationAdapter {</span>
+
+    /**
+     * Convierte una donación a su representación DTO estándar.
+     * @param donation La donación a convertir
+     * @return DTO con formato estándar
+     */
+    public static DonationDTO adaptToDonationDTO(Donation donation) {
+<span class="fc bfc" id="L21" title="All 2 branches covered.">    if (donation == null) {</span>
+<span class="fc" id="L22">        throw new NullPointerException(&quot;La donación no puede ser null&quot;);</span>
+    }
+<span class="fc bfc" id="L24" title="All 2 branches covered.">    if (donation instanceof IndividualDonation) {</span>
+<span class="fc" id="L25">            return adaptIndividualDonation((IndividualDonation) donation);</span>
+<span class="pc bpc" id="L26" title="1 of 2 branches missed.">        } else if (donation instanceof CorporateDonation) {</span>
+<span class="fc" id="L27">            return adaptCorporateDonation((CorporateDonation) donation);</span>
+        }
+<span class="nc" id="L29">        throw new UnsupportedOperationException(&quot;Tipo de donación no soportado&quot;);</span>
+    }
+
+    /**
+     * Adapta una donación individual al formato DTO.
+     */
+    private static DonationDTO adaptIndividualDonation(IndividualDonation donation) {
+<span class="fc" id="L36">        return new DonationDTO(</span>
+<span class="fc" id="L37">                donation.getId(),</span>
+                &quot;INDIVIDUAL&quot;,
+<span class="fc" id="L39">                donation.getDescription(),</span>
+<span class="fc" id="L40">                donation.getCitizenRut(),</span>
+                &quot;Ciudadano&quot;
+        );
+    }
+
+    /**
+     * Adapta una donación corporativa al formato DTO.
+     */
+    private static DonationDTO adaptCorporateDonation(CorporateDonation donation) {
+<span class="fc" id="L49">        return new DonationDTO(</span>
+<span class="fc" id="L50">                donation.getId(),</span>
+                &quot;CORPORATE&quot;,
+<span class="fc" id="L52">                donation.getDescription(),</span>
+<span class="fc" id="L53">                donation.getCompanyName(),</span>
+                &quot;Empresa&quot;
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

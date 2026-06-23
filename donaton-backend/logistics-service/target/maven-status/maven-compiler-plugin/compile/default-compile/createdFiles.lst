@@ -1,0 +1,4 @@
+com\donaton\logistics\repository\InventoryRepository.class
+com\donaton\logistics\controller\LogisticsController.class
+com\donaton\logistics\LogisticsApplication.class
+com\donaton\logistics\model\Inventory.class

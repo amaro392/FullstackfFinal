@@ -1,0 +1,311 @@
+{
+  "info": {
+    "_postman_id": "donaton-collection-v1",
+    "name": "Donaton - API REST Collection",
+    "description": "Colección completa de endpoints para el proyecto Donaton. Incluye BFF, Donation Service, Logistics Service y API Gateway.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8090", "description": "URL base del API Gateway" },
+    { "key": "bff_url", "value": "http://localhost:8080", "description": "URL directa del BFF" },
+    { "key": "donation_url", "value": "http://localhost:8082", "description": "URL directa del Donation Service" },
+    { "key": "logistics_url", "value": "http://localhost:8083", "description": "URL directa del Logistics Service" },
+    { "key": "jwt_token", "value": "", "description": "Token JWT para autenticación" }
+  ],
+  "item": [
+    {
+      "name": "1. BFF Service",
+      "item": [
+        {
+          "name": "GET - Obtener todas las donaciones (vía BFF)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{bff_url}}/api/bff/donations",
+              "host": ["{{bff_url}}"],
+              "path": ["api", "bff", "donations"]
+            },
+            "description": "El BFF actúa como intermediario y consulta el Donation Service. Retorna la lista completa de donaciones."
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista de donaciones",
+              "status": "OK",
+              "code": 200,
+              "body": "[{\"id\":1,\"description\":\"Ropa de invierno\",\"type\":\"INDIVIDUAL\"},{\"id\":2,\"description\":\"Alimentos\",\"type\":\"CORPORATE\"}]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Donation Service",
+      "item": [
+        {
+          "name": "GET - Listar todas las donaciones",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "{{donation_url}}/api/donations",
+              "host": ["{{donation_url}}"],
+              "path": ["api", "donations"]
+            },
+            "description": "Retorna todas las donaciones almacenadas. Usa patrón Adapter para normalizar los tipos."
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista de donaciones",
+              "status": "OK",
+              "code": 200,
+              "body": "[{\"id\":1,\"description\":\"Donación de ropa\",\"citizenRut\":\"12.345.678-9\"},{\"id\":2,\"description\":\"Donación corporativa\",\"companyName\":\"Tech Corp S.A.\"}]"
+            }
+          ]
+        },
+        {
+          "name": "POST - Crear donación INDIVIDUAL (Factory Pattern)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "Donación de ropa de abrigo para temporada de invierno"
+            },
+            "url": {
+              "raw": "{{donation_url}}/api/donations/INDIVIDUAL",
+              "host": ["{{donation_url}}"],
+              "path": ["api", "donations", "INDIVIDUAL"]
+            },
+            "description": "Crea una donación individual usando el patrón Factory. El tipo puede ser INDIVIDUAL o CORPORATE."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\"id\":3,\"description\":\"Donación de ropa de abrigo para temporada de invierno\"}"
+            }
+          ]
+        },
+        {
+          "name": "POST - Crear donación CORPORATE (Factory Pattern)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "Aporte corporativo trimestral en alimentos no perecibles"
+            },
+            "url": {
+              "raw": "{{donation_url}}/api/donations/CORPORATE",
+              "host": ["{{donation_url}}"],
+              "path": ["api", "donations", "CORPORATE"]
+            },
+            "description": "Crea una donación corporativa usando el patrón Factory."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\"id\":4,\"description\":\"Aporte corporativo trimestral en alimentos no perecibles\"}"
+            }
+          ]
+        },
+        {
+          "name": "GET - Procesar donación INDIVIDUAL (Strategy Pattern)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{donation_url}}/api/donations/process/individual",
+              "host": ["{{donation_url}}"],
+              "path": ["api", "donations", "process", "individual"]
+            },
+            "description": "Ejecuta el Strategy de procesamiento de donación individual."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "\"Procesando donación individual\""
+            }
+          ]
+        },
+        {
+          "name": "GET - Procesar donación CORPORATE (Strategy Pattern)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{donation_url}}/api/donations/process/corporate",
+              "host": ["{{donation_url}}"],
+              "path": ["api", "donations", "process", "corporate"]
+            },
+            "description": "Ejecuta el Strategy de procesamiento de donación corporativa."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "\"Procesando donación corporativa\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Logistics Service",
+      "item": [
+        {
+          "name": "GET - Listar todo el inventario",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "{{logistics_url}}/api/logistics/inventory",
+              "host": ["{{logistics_url}}"],
+              "path": ["api", "logistics", "inventory"]
+            },
+            "description": "Retorna todos los ítems del inventario de donaciones físicas."
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista inventario",
+              "status": "OK",
+              "code": 200,
+              "body": "[{\"id\":1,\"itemName\":\"Ropa de abrigo\",\"quantity\":50},{\"id\":2,\"itemName\":\"Alimentos no perecibles\",\"quantity\":120}]"
+            }
+          ]
+        },
+        {
+          "name": "POST - Agregar ítem al inventario",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemName\": \"Frazadas de invierno\",\n  \"quantity\": 75\n}"
+            },
+            "url": {
+              "raw": "{{logistics_url}}/api/logistics/inventory",
+              "host": ["{{logistics_url}}"],
+              "path": ["api", "logistics", "inventory"]
+            },
+            "description": "Agrega un nuevo ítem al inventario. Persiste con JPA en MySQL."
+          },
+          "response": [
+            {
+              "name": "200 OK - Ítem creado",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"id\":3,\"itemName\":\"Frazadas de invierno\",\"quantity\":75}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. API Gateway (puerto 8090)",
+      "item": [
+        {
+          "name": "GET - Donaciones vía Gateway (requiere JWT)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/donations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "donations"]
+            },
+            "description": "Acceso al Donation Service a través del API Gateway. Requiere token JWT válido en el header Authorization."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "[{\"id\":1,\"description\":\"Donación individual\"}]"
+            },
+            {
+              "name": "401 Unauthorized - Sin token",
+              "status": "Unauthorized",
+              "code": 401,
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "GET - Inventario vía Gateway (requiere JWT)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/logistics/inventory",
+              "host": ["{{base_url}}"],
+              "path": ["api", "logistics", "inventory"]
+            },
+            "description": "Acceso al Logistics Service a través del API Gateway con autenticación JWT."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "[{\"id\":1,\"itemName\":\"Ropa de abrigo\",\"quantity\":50}]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Eureka Server",
+      "item": [
+        {
+          "name": "GET - Dashboard Eureka",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8761",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8761"
+            },
+            "description": "Panel de control del Eureka Server. Muestra los microservicios registrados."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+com\donaton\donation\adapter\DonationAdapterTest.class
+com\donaton\donation\strategy\DonationStrategyTest.class
+com\donaton\donation\factory\DonationFactoryTest.class
+com\donaton\donation\DonationControllerTest.class

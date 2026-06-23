@@ -1,0 +1,4 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+bff-service,com.donaton.bff.controller,BffController,0,11,0,0,0,2,0,2,0,2
+bff-service,com.donaton.bff.config,AppBeans,7,0,0,0,2,0,2,0,2,0
+bff-service,com.donaton.bff,BffApplication,5,3,0,0,2,1,1,1,1,1

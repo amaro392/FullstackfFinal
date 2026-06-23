@@ -1,0 +1,37 @@
+========================================
+REPOSITORIOS DEL PROYECTO DONATON
+========================================
+
+REPOSITORIO PRINCIPAL
+URL: https://github.com/amaro392/Donaton-Fullstack3
+Descripción: Repositorio principal con todos los componentes del proyecto (frontend, BFF, microservicios y API Gateway).
+
+----------------------------------------
+
+FRONTEND
+URL: https://github.com/amaro392/Donaton-Fullstack3/tree/main/donaton-frontend
+Descripción: Componente frontend React (NPM) con autenticación, vistas de admin y usuario.
+
+BFF SERVICE
+URL: https://github.com/amaro392/Donaton-Fullstack3/tree/main/donaton-backend/bff-service
+Descripción: Backend For Frontend que centraliza las peticiones del frontend hacia los microservicios.
+
+DONATION SERVICE (Microservicio 1)
+URL: https://github.com/amaro392/Donaton-Fullstack3/tree/main/donaton-backend/donation-service
+Descripción: Microservicio de gestión de donaciones. Implementa patrones Factory, Strategy y Adapter. Persistencia con JPA/MySQL.
+
+LOGISTICS SERVICE (Microservicio 2)
+URL: https://github.com/amaro392/Donaton-Fullstack3/tree/main/donaton-backend/logistics-service
+Descripción: Microservicio de gestión de inventario logístico de donaciones físicas. Persistencia con JPA/MySQL.
+
+API GATEWAY
+URL: https://github.com/amaro392/Donaton-Fullstack3/tree/main/donaton-backend/api-gateway
+Descripción: Gateway centralizado con autenticación JWT, enrutamiento dinámico y circuit breaker. Puerto 8090.
+
+EUREKA SERVER
+URL: https://github.com/amaro392/Donaton-Fullstack3/tree/main/donaton-backend/eureka-server
+Descripción: Servidor de descubrimiento de servicios (Service Registry) para todos los microservicios.
+
+ARQUETIPO MAVEN
+URL: https://github.com/amaro392/Donaton-Fullstack3/tree/main/maven-archetypes/microservice-archetype
+Descripción: Arquetipo Maven base para generar nuevos microservicios del ecosistema Donaton.

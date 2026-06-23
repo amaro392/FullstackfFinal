@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+api-gateway,com.donaton.gateway.filter,AuthenticationFilter,103,12,10,0,21,3,8,3,3,3
+api-gateway,com.donaton.gateway,ApiGatewayApplication,5,3,0,0,2,1,1,1,1,1
+api-gateway,com.donaton.gateway.config,SecurityConfig,0,59,0,0,0,15,0,5,0,5
+api-gateway,com.donaton.gateway.config,JwtUtil,0,55,0,0,0,21,0,6,0,6

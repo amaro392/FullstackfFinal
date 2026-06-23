@@ -1,0 +1,3 @@
+com\donaton\bff\BffApplication.class
+com\donaton\bff\config\AppBeans.class
+com\donaton\bff\controller\BffController.class

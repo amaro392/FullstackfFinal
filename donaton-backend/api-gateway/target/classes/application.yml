@@ -1,0 +1,51 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # Rutas hacia BFF Service
+        - id: bff-route
+          uri: http://localhost:8080
+          predicates:
+            - Path=/api/bff/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: bffCircuitBreaker
+                fallbackUri: forward:/fallback/bff
+
+        # Rutas hacia Donation Service
+        - id: donation-route
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/donations/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: donationCircuitBreaker
+                fallbackUri: forward:/fallback/donation
+
+        # Rutas hacia Logistics Service
+        - id: logistics-route
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/logistics/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: logisticsCircuitBreaker
+                fallbackUri: forward:/fallback/logistics
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.donaton.gateway: DEBUG

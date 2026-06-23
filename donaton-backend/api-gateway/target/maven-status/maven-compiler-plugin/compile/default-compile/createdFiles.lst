@@ -1,0 +1,4 @@
+com\donaton\gateway\config\JwtUtil.class
+com\donaton\gateway\filter\AuthenticationFilter.class
+com\donaton\gateway\ApiGatewayApplication.class
+com\donaton\gateway\config\SecurityConfig.class

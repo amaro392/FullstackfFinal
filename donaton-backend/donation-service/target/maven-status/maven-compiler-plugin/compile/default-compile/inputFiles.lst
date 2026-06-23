@@ -1,0 +1,13 @@
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\adapter\DonationAdapter.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\repository\factory\DonationFactory.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\strategy\DonationStrategy.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\strategy\IndividualDonationStrategy.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\model\IndividualDonation.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\DonationServiceApplication.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\controller\DonationController.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\model\CorporateDonation.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\strategy\CorporateDonationStrategy.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\model\Donation.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\dto\DonationDTO.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\config\AppConfig.java
+C:\Users\franc\Downloads\Donaton-Fullstack3-COMPLETO\donaton-backend\donation-service\src\main\java\com\donaton\donation\repository\factory\DonationRepository.java

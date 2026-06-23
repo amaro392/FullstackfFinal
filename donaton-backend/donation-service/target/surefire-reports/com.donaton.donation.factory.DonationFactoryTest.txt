@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.donaton.donation.factory.DonationFactoryTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s - in com.donaton.donation.factory.DonationFactoryTest
